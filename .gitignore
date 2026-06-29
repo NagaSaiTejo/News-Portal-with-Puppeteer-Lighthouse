@@ -1,6 +1,5 @@
 node_modules/
 dist/
-performance-reports/
 .env
 .env.local
 *.log

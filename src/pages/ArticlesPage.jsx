@@ -1,11 +1,13 @@
-import { useState, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useCallback, useMemo } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import ArticleCard from '../components/ArticleCard';
 import { articles } from '../data/articles';
 
 function ArticlesPage() {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const categoryParam = searchParams.get('category');
 
   const handleSearch = useCallback(
     (e) => {
@@ -15,6 +17,19 @@ function ArticlesPage() {
     },
     [query, navigate]
   );
+
+  const displayedArticles = useMemo(() => {
+    if (!categoryParam) return articles;
+    const lowerCategory = categoryParam.toLowerCase();
+    
+    if (lowerCategory === 'world') {
+      return articles;
+    }
+
+    return articles.filter(
+      (article) => article.category.toLowerCase() === lowerCategory
+    );
+  }, [categoryParam]);
 
   return (
     <main id="main-content">
@@ -64,8 +79,10 @@ function ArticlesPage() {
       {/* Article Grid */}
       <div className="page-content">
         <div className="section-header">
-          <h2 className="section-title">Latest Stories</h2>
-          <span className="section-meta">{articles.length} articles</span>
+          <h2 className="section-title">
+            {categoryParam ? `${categoryParam.charAt(0).toUpperCase() + categoryParam.slice(1)} News` : 'Latest Stories'}
+          </h2>
+          <span className="section-meta">{displayedArticles.length} articles</span>
         </div>
 
         <div
@@ -74,7 +91,7 @@ function ArticlesPage() {
           role="list"
           aria-label="News articles"
         >
-          {articles.map((article) => (
+          {displayedArticles.map((article) => (
             <div key={article.id} role="listitem">
               <ArticleCard article={article} />
             </div>

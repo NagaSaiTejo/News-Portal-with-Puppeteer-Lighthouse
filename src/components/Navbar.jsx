@@ -15,13 +15,13 @@ function Navbar() {
             <Link to="/articles" className="navbar__link" role="listitem">
               Articles
             </Link>
-            <Link to="/articles" className="navbar__link" role="listitem">
+            <Link to="/articles?category=world" className="navbar__link" role="listitem">
               World
             </Link>
-            <Link to="/articles" className="navbar__link" role="listitem">
+            <Link to="/articles?category=technology" className="navbar__link" role="listitem">
               Tech
             </Link>
-            <Link to="/articles" className="navbar__link" role="listitem">
+            <Link to="/articles?category=science" className="navbar__link" role="listitem">
               Science
             </Link>
           </div>
